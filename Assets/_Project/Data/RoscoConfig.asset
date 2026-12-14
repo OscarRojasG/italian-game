@@ -1,0 +1,57 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b1aead89f9b41a97ba70fd2660d64f40, type: 3}
+  m_Name: RoscoConfig
+  m_EditorClassIdentifier: ItalianGame.Game::ItalianGame.Game.Config.RoscoConfig
+  letters:
+  - letter: A
+    mode: 0
+  - letter: B
+    mode: 0
+  - letter: C
+    mode: 0
+  - letter: D
+    mode: 0
+  - letter: E
+    mode: 0
+  - letter: F
+    mode: 0
+  - letter: G
+    mode: 0
+  - letter: H
+    mode: 1
+  - letter: I
+    mode: 0
+  - letter: L
+    mode: 0
+  - letter: M
+    mode: 0
+  - letter: N
+    mode: 0
+  - letter: O
+    mode: 0
+  - letter: P
+    mode: 0
+  - letter: Q
+    mode: 1
+  - letter: R
+    mode: 0
+  - letter: S
+    mode: 0
+  - letter: T
+    mode: 0
+  - letter: U
+    mode: 0
+  - letter: V
+    mode: 0
+  - letter: Z
+    mode: 1

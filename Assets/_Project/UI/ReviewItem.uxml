@@ -1,0 +1,18 @@
+<!--
+  One card of the review list (instantiated 21 times by code).
+  State class: "completed" or "missed" variant of review-item (see Layout.uss).
+-->
+<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" editor-extension-mode="False">
+    <Style src="Layout.uss" />
+    <ui:VisualElement name="review-item" class="review-item review-item--completed">
+        <ui:VisualElement class="review-item__header">
+            <ui:Label name="letter" text="A" class="review-item__letter" />
+            <ui:Label name="status" text="Completada" class="review-item__status" />
+            <ui:Label name="instruction" text="Empieza por la A" class="review-item__instruction" />
+        </ui:VisualElement>
+        <ui:Label name="word-it" text="ABBRACCIARE" class="review-item__word" />
+        <ui:Label name="definition-it" text="stringere tra le braccia in segno di affetto o di amore" class="review-item__definition" />
+        <ui:Label name="word-es" text="abrazar" class="review-item__word" />
+        <ui:Label name="definition-es" text="estrechar entre los brazos en señal de afecto o de amor" class="review-item__definition" />
+    </ui:VisualElement>
+</ui:UXML>

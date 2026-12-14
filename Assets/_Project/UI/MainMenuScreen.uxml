@@ -1,0 +1,7 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" editor-extension-mode="False">
+    <Style src="Layout.uss" />
+    <ui:VisualElement name="main-menu-screen" class="screen screen--centered">
+        <ui:Label name="title" text="Rosco Italiano" class="title" />
+        <ui:Button name="play-button" text="Jugar" class="primary-button" />
+    </ui:VisualElement>
+</ui:UXML>

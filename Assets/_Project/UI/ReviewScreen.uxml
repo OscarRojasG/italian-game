@@ -1,0 +1,34 @@
+<!--
+  Static preview: three sample cards. The real list (21 cards, A–Z) will be
+  built by code from ReviewItem.uxml.
+-->
+<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" editor-extension-mode="False">
+    <ui:Template name="ReviewItem" src="ReviewItem.uxml" />
+    <Style src="Layout.uss" />
+    <ui:VisualElement name="review-screen" class="screen">
+        <ui:Label name="summary" text="15 / 21 completadas" class="review-summary" />
+
+        <ui:ScrollView name="review-list" mode="Vertical" class="review-list">
+            <ui:Instance template="ReviewItem" />
+            <ui:Instance template="ReviewItem">
+                <ui:AttributeOverrides element-name="letter" text="B" />
+                <ui:AttributeOverrides element-name="instruction" text="Empieza por la B" />
+                <ui:AttributeOverrides element-name="word-it" text="BAGNO" />
+                <ui:AttributeOverrides element-name="definition-it" text="stanza con apparecchi igienici, gabinetto" />
+                <ui:AttributeOverrides element-name="word-es" text="baño" />
+                <ui:AttributeOverrides element-name="definition-es" text="habitación con aparatos sanitarios, inodoro" />
+            </ui:Instance>
+            <ui:Instance template="ReviewItem">
+                <ui:AttributeOverrides element-name="letter" text="H" />
+                <ui:AttributeOverrides element-name="status" text="No completada" />
+                <ui:AttributeOverrides element-name="instruction" text="Contiene la H" />
+                <ui:AttributeOverrides element-name="word-it" text="GHIACCIO" />
+                <ui:AttributeOverrides element-name="definition-it" text="acqua che ha assunto lo stato solido quando la temperatura, alla pressione di un’atmosfera, si trova a 0 °C o al di sotto" />
+                <ui:AttributeOverrides element-name="word-es" text="hielo" />
+                <ui:AttributeOverrides element-name="definition-es" text="agua que ha pasado al estado sólido cuando la temperatura, a la presión de una atmósfera, es de 0 °C o inferior" />
+            </ui:Instance>
+        </ui:ScrollView>
+
+        <ui:Button name="menu-button" text="Volver al menú" class="primary-button review-menu-button" />
+    </ui:VisualElement>
+</ui:UXML>

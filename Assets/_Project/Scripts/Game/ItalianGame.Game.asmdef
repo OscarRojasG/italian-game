@@ -1,0 +1,16 @@
+{
+    "name": "ItalianGame.Game",
+    "rootNamespace": "ItalianGame.Game",
+    "references": [
+        "ItalianGame.Core"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}
