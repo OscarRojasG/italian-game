@@ -37,18 +37,10 @@
     top: 0;
     right: 0;
     bottom: 0;
-    transition-property: opacity;
-    transition-duration: 0.25s;
-    transition-timing-function: ease-out;
 }
 
 .screen-host--hidden {
     display: none;
-}
-
-/* Starting point of the fade-in; removed one frame after showing. */
-.screen-host--entering {
-    opacity: 0;
 }
 
 /* ---------- Main menu ---------- */

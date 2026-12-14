@@ -72,6 +72,18 @@ namespace ItalianGame.Game.UI.Views
             ShowCurrent();
         }
 
+        /// <summary>
+        /// Android back button: opens the give-up dialog, or closes it (same as
+        /// "No") if it is already open.
+        /// </summary>
+        public void HandleBack()
+        {
+            if (IsGiveUpDialogOpen)
+                HideGiveUpDialog();
+            else
+                ShowGiveUpDialog();
+        }
+
         private void OnCurrentChanged(RoscoItem _) => ShowCurrent();
 
         // Finger moving left = next letter (like turning a page); right = previous.

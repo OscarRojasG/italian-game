@@ -13,12 +13,11 @@ namespace ItalianGame.Game.UI
 
     /// <summary>
     /// Shows one screen at a time. Knows nothing about the game: it only
-    /// toggles USS classes; the fade itself is a USS transition (Layout.uss).
+    /// toggles a USS class.
     /// </summary>
     public sealed class ScreenNavigator
     {
         private const string HiddenClass = "screen-host--hidden";
-        private const string EnteringClass = "screen-host--entering";
 
         private readonly IReadOnlyDictionary<AppScreen, VisualElement> _screens;
 
@@ -46,14 +45,7 @@ namespace ItalianGame.Game.UI
                     pair.Value.AddToClassList(HiddenClass);
             }
 
-            var target = _screens[screen];
-            target.AddToClassList(EnteringClass);
-            target.RemoveFromClassList(HiddenClass);
-
-            // USS transitions only run between two styles that were actually
-            // drawn: let one frame pass with opacity 0, then remove the class
-            // so the opacity transition fades the screen in.
-            target.schedule.Execute(() => target.RemoveFromClassList(EnteringClass));
+            _screens[screen].RemoveFromClassList(HiddenClass);
 
             Current = screen;
         }

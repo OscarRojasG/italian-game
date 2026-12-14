@@ -7,6 +7,7 @@ using ItalianGame.Game.Config;
 using ItalianGame.Game.UI;
 using ItalianGame.Game.UI.Views;
 using UnityEngine;
+using UnityEngine.InputSystem;
 using UnityEngine.UIElements;
 
 namespace ItalianGame.Game.App
@@ -69,6 +70,29 @@ namespace ItalianGame.Game.App
             _reviewView.MenuRequested += () => _navigator.Show(AppScreen.MainMenu);
 
             _navigator.Show(AppScreen.MainMenu);
+        }
+
+        // Android's back button arrives as the Escape key in the Input System.
+        private void Update()
+        {
+            if (Keyboard.current != null && Keyboard.current.escapeKey.wasPressedThisFrame)
+                HandleBack();
+        }
+
+        private void HandleBack()
+        {
+            switch (_navigator.Current)
+            {
+                case AppScreen.MainMenu:
+                    Application.Quit(); // no effect in the Editor
+                    break;
+                case AppScreen.Game:
+                    _gameView.HandleBack();
+                    break;
+                case AppScreen.Review:
+                    _navigator.Show(AppScreen.MainMenu);
+                    break;
+            }
         }
 
         private void StartNewGame()
