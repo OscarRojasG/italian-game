@@ -1,13 +1,18 @@
 <!--
   Root document shown by the UIDocument: the three screens stacked on top of
-  each other. ScreenNavigator shows one and hides the others.
+  each other inside the safe area. ScreenNavigator shows one and hides the
+  others; SafeAreaFitter keeps "safe-area" away from notches and system bars.
 -->
 <ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" editor-extension-mode="False">
     <ui:Template name="MainMenuScreen" src="MainMenuScreen.uxml" />
     <ui:Template name="GameScreen" src="GameScreen.uxml" />
     <ui:Template name="ReviewScreen" src="ReviewScreen.uxml" />
     <Style src="Layout.uss" />
-    <ui:Instance template="MainMenuScreen" name="main-menu-host" class="screen-host" />
-    <ui:Instance template="GameScreen" name="game-host" class="screen-host" />
-    <ui:Instance template="ReviewScreen" name="review-host" class="screen-host" />
+    <ui:VisualElement name="app-background" class="app-background">
+        <ui:VisualElement name="safe-area" class="safe-area">
+            <ui:Instance template="MainMenuScreen" name="main-menu-host" class="screen-host" />
+            <ui:Instance template="GameScreen" name="game-host" class="screen-host" />
+            <ui:Instance template="ReviewScreen" name="review-host" class="screen-host" />
+        </ui:VisualElement>
+    </ui:VisualElement>
 </ui:UXML>

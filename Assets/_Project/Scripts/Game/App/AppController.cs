@@ -29,6 +29,7 @@ namespace ItalianGame.Game.App
         private IReadOnlyList<LetterRule> _rules;
 
         private ScreenNavigator _navigator;
+        private SafeAreaFitter _safeAreaFitter;
         private GameView _gameView;
         private ReviewView _reviewView;
 
@@ -49,6 +50,8 @@ namespace ItalianGame.Game.App
         private void OnEnable()
         {
             var root = GetComponent<UIDocument>().rootVisualElement;
+
+            _safeAreaFitter = new SafeAreaFitter(root.Require<VisualElement>("safe-area"));
 
             var mainMenuHost = root.Require<VisualElement>("main-menu-host");
             var gameHost = root.Require<VisualElement>("game-host");
@@ -72,9 +75,11 @@ namespace ItalianGame.Game.App
             _navigator.Show(AppScreen.MainMenu);
         }
 
-        // Android's back button arrives as the Escape key in the Input System.
         private void Update()
         {
+            _safeAreaFitter.Refresh();
+
+            // Android's back button arrives as the Escape key in the Input System.
             if (Keyboard.current != null && Keyboard.current.escapeKey.wasPressedThisFrame)
                 HandleBack();
         }

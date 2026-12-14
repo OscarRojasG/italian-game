@@ -28,6 +28,27 @@
     font-size: 40px;
 }
 
+/* ---------- App root (App.uxml) ---------- */
+
+/* Covers the whole screen, including the strips outside the safe area. */
+.app-background {
+    position: absolute;
+    left: 0;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    background-color: rgb(235, 235, 235);
+}
+
+/* Offsets are set from code (SafeAreaFitter) to the device's safe-area insets. */
+.safe-area {
+    position: absolute;
+    left: 0;
+    top: 0;
+    right: 0;
+    bottom: 0;
+}
+
 /* ---------- Navigation (App.uxml) ---------- */
 
 /* Each screen fills the whole panel; they are stacked. */
