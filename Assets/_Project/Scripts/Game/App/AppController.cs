@@ -41,6 +41,10 @@ namespace ItalianGame.Game.App
             if (roscoConfig == null) throw new InvalidOperationException($"{nameof(AppController)}: assign 'Rosco Config'.");
             if (reviewItemTemplate == null) throw new InvalidOperationException($"{nameof(AppController)}: assign 'Review Item Template' (ReviewItem.uxml).");
 
+            // Mobile platforms default to 30 FPS, which makes scrolling look
+            // choppy. Match the display's refresh rate (at least 60).
+            Application.targetFrameRate = Mathf.Max(60, Mathf.RoundToInt((float)Screen.currentResolution.refreshRateRatio.value));
+
             _database = WordsJsonParser.Parse(wordsJson.text);
             _rules = roscoConfig.ToRules();
         }
