@@ -8,8 +8,9 @@ namespace ItalianGame.Core.Board
     /// The puzzle for one word: a grid of letter tiles and a row of empty slots.
     /// Tiles keep a fixed position in the grid (identified by index); placing a
     /// tile puts it in the first empty slot, and removing it sends it back to
-    /// its grid position. A wrong full answer does nothing: the player removes
-    /// tiles and retries. All letters are uppercase.
+    /// its grid position. A wrong full answer does nothing (except raising
+    /// <see cref="NearMiss"/> when it was close): the player removes tiles and
+    /// retries. All letters are uppercase.
     /// </summary>
     public sealed class WordBoard
     {
@@ -31,6 +32,12 @@ namespace ItalianGame.Core.Board
 
         /// <summary>Raised once, when the slots spell <see cref="Answer"/>.</summary>
         public event Action Solved;
+
+        /// <summary>
+        /// Raised each time the slots become full with a wrong answer that is
+        /// close to the right one (see <see cref="IsNearMiss"/>).
+        /// </summary>
+        public event Action NearMiss;
 
         /// <param name="answer">The word to build (converted to uppercase).</param>
         /// <param name="tiles">Grid letters; must include every letter of the answer.</param>
@@ -80,10 +87,17 @@ namespace ItalianGame.Core.Board
             _tileSlots[tileIndex] = slot;
             Changed?.Invoke();
 
-            if (IsFull && CurrentAttempt() == Answer)
+            if (IsFull)
             {
-                IsSolved = true;
-                Solved?.Invoke();
+                if (CurrentAttempt() == Answer)
+                {
+                    IsSolved = true;
+                    Solved?.Invoke();
+                }
+                else if (IsNearMiss(CorrectSlotCount(), Answer.Length))
+                {
+                    NearMiss?.Invoke();
+                }
             }
             return true;
         }
@@ -107,6 +121,26 @@ namespace ItalianGame.Core.Board
         /// <summary>Letters currently in the slots; empty slots shown as '_'.</summary>
         public string CurrentAttempt() =>
             new string(_slotTiles.Select(t => t == null ? '_' : Tiles[t.Value]).ToArray());
+
+        /// <summary>Slots holding the right letter in the right position.</summary>
+        public int CorrectSlotCount()
+        {
+            var count = 0;
+            for (var i = 0; i < _slotTiles.Length; i++)
+            {
+                var tile = _slotTiles[i];
+                if (tile != null && Tiles[tile.Value] == Answer[i]) count++;
+            }
+            return count;
+        }
+
+        /// <summary>
+        /// A wrong answer is "almost right" when at most ⌊length / 5⌋ letters are
+        /// misplaced (e.g. 10 letters → at least 8 correct). Words shorter than
+        /// 5 letters never qualify: any mistake there is a big one.
+        /// </summary>
+        public static bool IsNearMiss(int correctSlots, int wordLength) =>
+            correctSlots < wordLength && correctSlots >= wordLength - wordLength / 5;
 
         private static bool CanSpell(IEnumerable<char> tiles, string word)
         {

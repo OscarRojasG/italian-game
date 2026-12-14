@@ -7,10 +7,14 @@ namespace ItalianGame.Game.UI.Views
 {
     /// <summary>
     /// Slots and tile grid of one <see cref="WordBoard"/>. Taps are forwarded to
-    /// the board; the view redraws itself whenever the board changes.
+    /// the board; the view redraws itself whenever the board changes, and
+    /// shakes the slots on a near miss.
     /// </summary>
     public sealed class BoardView
     {
+        /// <summary>The slots were filled with an almost-right word (after the shake starts).</summary>
+        public event Action NearMiss;
+
         private const string SlotClass = "slot";
         private const string TileCellClass = "tile-cell";
         private const string TileClass = "tile";
@@ -22,6 +26,7 @@ namespace ItalianGame.Game.UI.Views
         private readonly List<Button> _tiles = new List<Button>();
 
         private readonly Func<bool> _isTapSuppressed;
+        private readonly ShakeEffect _slotsShake;
 
         private WordBoard _board;
 
@@ -34,6 +39,7 @@ namespace ItalianGame.Game.UI.Views
             _slotsContainer = slotsContainer ?? throw new ArgumentNullException(nameof(slotsContainer));
             _tileGrid = tileGrid ?? throw new ArgumentNullException(nameof(tileGrid));
             _isTapSuppressed = isTapSuppressed ?? throw new ArgumentNullException(nameof(isTapSuppressed));
+            _slotsShake = new ShakeEffect(_slotsContainer);
 
             // Remove the UXML preview slots and tiles.
             _slotsContainer.Clear();
@@ -45,9 +51,15 @@ namespace ItalianGame.Game.UI.Views
         {
             if (board == null) throw new ArgumentNullException(nameof(board));
 
-            if (_board != null) _board.Changed -= Refresh;
+            if (_board != null)
+            {
+                _board.Changed -= Refresh;
+                _board.NearMiss -= OnNearMiss;
+            }
+
             _board = board;
             _board.Changed += Refresh;
+            _board.NearMiss += OnNearMiss;
 
             Rebuild();
             Refresh();
@@ -94,6 +106,12 @@ namespace ItalianGame.Game.UI.Views
 
             for (var i = 0; i < _tiles.Count; i++)
                 _tiles[i].EnableInClassList(TilePlacedClass, _board.SlotOfTile(i) != null);
+        }
+
+        private void OnNearMiss()
+        {
+            _slotsShake.Play();
+            NearMiss?.Invoke();
         }
 
         private void OnTileClicked(int tileIndex)

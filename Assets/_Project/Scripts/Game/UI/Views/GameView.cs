@@ -39,6 +39,7 @@ namespace ItalianGame.Game.UI.Views
             _clue = new ClueView(root.Require<VisualElement>("clue-area"));
             _board = new BoardView(root.Require<VisualElement>("slots"), root.Require<VisualElement>("tile-grid"),
                 isTapSuppressed: () => _swipe.LastGestureWasSwipe);
+            _board.NearMiss += () => AndroidToast.Show("¡Casi!");
 
             _giveUpDialog = root.Require<VisualElement>("give-up-dialog");
             root.Require<Button>("give-up-button").clicked += ShowGiveUpDialog;
