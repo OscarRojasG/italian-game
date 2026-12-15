@@ -29,6 +29,6 @@
             </ui:Instance>
         </ui:ScrollView>
 
-        <ui:Button name="menu-button" text="Volver al menú" class="primary-button review-menu-button" />
+        <ui:Button name="menu-button" text="Volver al menú" class="app-button primary-button review-menu-button" />
     </ui:VisualElement>
 </ui:UXML>

@@ -74,6 +74,7 @@ namespace ItalianGame.Game.UI.Views
                 var slotIndex = i;
                 var slot = new Button(() => OnSlotClicked(slotIndex));
                 slot.AddToClassList(SlotClass);
+                slot.KeepSquare();
                 _slotsContainer.Add(slot);
                 _slots.Add(slot);
             }
@@ -89,6 +90,7 @@ namespace ItalianGame.Game.UI.Views
                 // The cell keeps the tile's place in the grid while it sits in a slot.
                 var cell = new VisualElement();
                 cell.AddToClassList(TileCellClass);
+                cell.KeepSquare();
                 cell.Add(tile);
 
                 _tileGrid.Add(cell);

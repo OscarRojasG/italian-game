@@ -6,9 +6,16 @@
 
 /* ---------- Common ---------- */
 
+/*
+ * App font: Roboto (Fonts/, Apache 2.0). Set explicitly so the Editor and the
+ * device render the same font. Bold text uses the real Roboto-Bold file
+ * instead of "-unity-font-style: bold", which would fake it by thickening
+ * the regular glyphs.
+ */
 .screen {
+    -unity-font-definition: url("/Assets/_Project/Fonts/Roboto-Regular.ttf");
     flex-grow: 1;
-    padding: 24px;
+    padding: 48px 32px;
     font-size: 36px;
     background-color: rgb(235, 235, 235);
 }
@@ -20,6 +27,32 @@
 
 .hidden {
     display: none;
+}
+
+/*
+ * Own look for the app's regular buttons (menu, review, dialog), replacing
+ * the default theme's. Flat light gray; darker while pressed.
+ */
+.app-button {
+    margin: 0;
+    border-width: 0;
+    border-radius: 0;
+    background-image: none;
+    background-color: rgb(210, 210, 210);
+    color: rgb(30, 30, 30);
+}
+
+/* The default theme changes these states with more specific selectors. */
+.app-button:hover:enabled,
+.app-button:focus:enabled {
+    background-color: rgb(210, 210, 210);
+    border-width: 0;
+}
+
+.app-button:active:enabled,
+.app-button:hover:active:enabled {
+    background-color: rgb(180, 180, 180);
+    border-width: 0;
 }
 
 .primary-button {
@@ -68,7 +101,7 @@
 
 .title {
     font-size: 72px;
-    -unity-font-style: bold;
+    -unity-font-definition: url("/Assets/_Project/Fonts/Roboto-Bold.ttf");
     margin-bottom: 96px;
 }
 
@@ -80,16 +113,37 @@
     flex-shrink: 0;
 }
 
+/* Text-only button: no background or border, like a link. */
 .top-bar__button {
     height: 80px;
-    font-size: 32px;
+    margin: 0;
+    padding: 0 8px;
+    border-width: 0;
+    background-image: none;
+    background-color: rgba(0, 0, 0, 0);
+    color: rgb(70, 70, 70);
+    font-size: 36px;
+}
+
+.top-bar__button:hover:enabled,
+.top-bar__button:focus:enabled {
+    background-color: rgba(0, 0, 0, 0);
+    border-width: 0;
+}
+
+/* Darker while pressed, so the tap is noticeable. */
+.top-bar__button:active:enabled,
+.top-bar__button:hover:active:enabled {
+    background-color: rgba(0, 0, 0, 0);
+    border-width: 0;
+    color: rgb(20, 20, 20);
 }
 
 /* ---------- Game: letter strip ---------- */
 
 .letter-strip {
     flex-shrink: 0;
-    margin: 16px 0;
+    margin: 32px 0;
 }
 
 .letter-strip__row {
@@ -102,7 +156,7 @@
     height: 80px;
     margin: 4px;
     -unity-text-align: middle-center;
-    -unity-font-style: bold;
+    -unity-font-definition: url("/Assets/_Project/Fonts/Roboto-Bold.ttf");
     color: white;
     border-radius: 40px;
 }
@@ -132,15 +186,16 @@
 }
 
 .clue-instruction {
-    -unity-font-style: bold;
+    -unity-font-definition: url("/Assets/_Project/Fonts/Roboto-Bold.ttf");
     -unity-text-align: middle-center;
     margin-bottom: 24px;
+    font-size: 48px;
 }
 
 .clue-definition {
     white-space: normal;
     -unity-text-align: middle-center;
-    font-size: 40px;
+    font-size: 42px;
 }
 
 /* ---------- Game: slots ---------- */
@@ -149,16 +204,33 @@
     flex-direction: row;
     justify-content: center;
     flex-shrink: 0;
-    margin: 32px 0;
+    margin: 64px 0;
 }
 
 .slot {
     width: 72px;          /* will be computed by code to fit up to 13 letters */
-    height: 88px;
+    height: 72px;         /* initial value; kept square by code (KeepSquare) */
     margin: 0 3px;
     padding: 0;
+    border-width: 0;
+    border-radius: 0;
+    background-image: none;
+    background-color: rgb(70, 70, 70);
+    color: white;
     font-size: 44px;
-    -unity-font-style: bold;
+    -unity-font-definition: url("/Assets/_Project/Fonts/Montserrat-Bold.ttf");   /* letter font (Fonts/, OFL) */
+}
+
+/*
+ * Override the default theme's button states (hover, pressed, focus), which
+ * use more specific selectors and would otherwise change the color.
+ */
+.slot:hover:enabled,
+.slot:active:enabled,
+.slot:hover:active:enabled,
+.slot:focus:enabled {
+    background-color: rgb(70, 70, 70);
+    border-width: 0;
 }
 
 /* ---------- Game: tile grid (2 rows × 8) ---------- */
@@ -172,15 +244,29 @@
 /* The cell keeps its place in the grid even when its tile is in a slot. */
 .tile-cell {
     width: 12.5%;
-    height: 140px;
+    height: 127px;        /* initial value; kept square by code (KeepSquare) */
     padding: 8px;
 }
 
 .tile {
     flex-grow: 1;
     margin: 0;
+    border-width: 0;
+    border-radius: 0;
+    background-image: none;
+    background-color: rgb(200, 200, 200);
+    color: rgb(30, 30, 30);
     font-size: 56px;
-    -unity-font-style: bold;
+    -unity-font-definition: url("/Assets/_Project/Fonts/Montserrat-Bold.ttf");   /* letter font (Fonts/, OFL) */
+}
+
+/* Same as for the slots: keep the color in every button state. */
+.tile:hover:enabled,
+.tile:active:enabled,
+.tile:hover:active:enabled,
+.tile:focus:enabled {
+    background-color: rgb(200, 200, 200);
+    border-width: 0;
 }
 
 .tile--placed {
@@ -226,7 +312,7 @@
 /* ---------- Review ---------- */
 
 .review-summary {
-    -unity-font-style: bold;
+    -unity-font-definition: url("/Assets/_Project/Fonts/Roboto-Bold.ttf");
     -unity-text-align: middle-center;
     margin-bottom: 24px;
     flex-shrink: 0;
@@ -261,7 +347,7 @@
 
 .review-item__letter {
     font-size: 48px;
-    -unity-font-style: bold;
+    -unity-font-definition: url("/Assets/_Project/Fonts/Roboto-Bold.ttf");
     margin-right: 16px;
 }
 
@@ -274,7 +360,7 @@
 }
 
 .review-item__word {
-    -unity-font-style: bold;
+    -unity-font-definition: url("/Assets/_Project/Fonts/Roboto-Bold.ttf");
     margin-top: 8px;
 }
 

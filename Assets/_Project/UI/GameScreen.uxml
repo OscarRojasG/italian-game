@@ -84,8 +84,8 @@
             <ui:VisualElement class="dialog">
                 <ui:Label text="¿Seguro que quieres rendirte?" class="dialog__message" />
                 <ui:VisualElement class="dialog__buttons">
-                    <ui:Button name="give-up-cancel-button" text="No" class="dialog__button" />
-                    <ui:Button name="give-up-confirm-button" text="Sí" class="dialog__button" />
+                    <ui:Button name="give-up-cancel-button" text="No" class="app-button dialog__button" />
+                    <ui:Button name="give-up-confirm-button" text="Sí" class="app-button dialog__button" />
                 </ui:VisualElement>
             </ui:VisualElement>
         </ui:VisualElement>
