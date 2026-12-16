@@ -1,6 +1,7 @@
 <!--
   One card of the review list (instantiated 21 times by code).
   State class: "completed" or "missed" variant of review-item (see Layout.uss).
+  Language: Italian by default; the "spanish" variant shows the Spanish block instead.
 -->
 <ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" editor-extension-mode="False">
     <Style src="Layout.uss" />
@@ -9,10 +10,18 @@
             <ui:Label name="letter" text="A" class="review-item__letter" />
             <ui:Label name="status" text="Completada" class="review-item__status" />
             <ui:Label name="instruction" text="Empieza por la A" class="review-item__instruction" />
+            <!-- Language tag: only the one matching the shown language is visible. -->
+            <ui:Label text="IT" class="review-item__lang review-item__italian" />
+            <ui:Label text="ES" class="review-item__lang review-item__spanish" />
         </ui:VisualElement>
-        <ui:Label name="word-it" text="ABBRACCIARE" class="review-item__word" />
-        <ui:Label name="definition-it" text="stringere tra le braccia in segno di affetto o di amore" class="review-item__definition" />
-        <ui:Label name="word-es" text="abrazar" class="review-item__word" />
-        <ui:Label name="definition-es" text="estrechar entre los brazos en señal de afecto o de amor" class="review-item__definition" />
+        <!-- Italian by default; tapping the card swaps to Spanish (and back). -->
+        <ui:VisualElement name="italian" class="review-item__italian">
+            <ui:Label name="word-it" text="ABBRACCIARE" class="review-item__word" />
+            <ui:Label name="definition-it" text="stringere tra le braccia in segno di affetto o di amore" class="review-item__definition" />
+        </ui:VisualElement>
+        <ui:VisualElement name="spanish" class="review-item__spanish">
+            <ui:Label name="word-es" text="ABRAZAR" class="review-item__word" />
+            <ui:Label name="definition-es" text="estrechar entre los brazos en señal de afecto o de amor" class="review-item__definition" />
+        </ui:VisualElement>
     </ui:VisualElement>
 </ui:UXML>

@@ -314,13 +314,12 @@
 .review-summary {
     -unity-font-definition: url("/Assets/_Project/Fonts/Roboto-Bold.ttf");
     -unity-text-align: middle-center;
-    margin-bottom: 24px;
     flex-shrink: 0;
 }
 
 .review-list {
     flex-grow: 1;
-    margin-bottom: 24px;
+    margin: 40px 0;
 }
 
 .review-item {
@@ -357,6 +356,17 @@
 
 .review-item__instruction {
     -unity-font-style: italic;
+    flex-grow: 1;         /* pushes the language tag to the right */
+}
+
+/* "IT" / "ES": which language the card is showing. */
+.review-item__lang {
+    padding: 4px 12px;
+    border-radius: 8px;
+    background-color: rgb(235, 235, 235);
+    color: rgb(110, 110, 110);
+    font-size: 28px;
+    -unity-font-definition: url("/Assets/_Project/Fonts/Roboto-Bold.ttf");
 }
 
 .review-item__word {
@@ -367,6 +377,24 @@
 .review-item__definition {
     white-space: normal;
     margin-bottom: 8px;
+}
+
+/* Only one language is shown at a time; tapping the card toggles it. */
+.review-item__spanish {
+    display: none;
+}
+
+.review-item--spanish .review-item__italian {
+    display: none;
+}
+
+.review-item--spanish .review-item__spanish {
+    display: flex;
+}
+
+/* Flipped (Spanish) cards get a soft tint, to stand out while scrolling. */
+.review-item--spanish {
+    background-color: rgb(255, 247, 222);
 }
 
 .review-menu-button {

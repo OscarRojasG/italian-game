@@ -8,14 +8,14 @@
     <ui:VisualElement name="review-screen" class="screen">
         <ui:Label name="summary" text="15 / 21 completadas" class="review-summary" />
 
-        <ui:ScrollView name="review-list" mode="Vertical" class="review-list">
+        <ui:ScrollView name="review-list" mode="Vertical" vertical-scroller-visibility="Hidden" horizontal-scroller-visibility="Hidden" class="review-list">
             <ui:Instance template="ReviewItem" />
             <ui:Instance template="ReviewItem">
                 <ui:AttributeOverrides element-name="letter" text="B" />
                 <ui:AttributeOverrides element-name="instruction" text="Empieza por la B" />
                 <ui:AttributeOverrides element-name="word-it" text="BAGNO" />
                 <ui:AttributeOverrides element-name="definition-it" text="stanza con apparecchi igienici, gabinetto" />
-                <ui:AttributeOverrides element-name="word-es" text="baño" />
+                <ui:AttributeOverrides element-name="word-es" text="BAÑO" />
                 <ui:AttributeOverrides element-name="definition-es" text="habitación con aparatos sanitarios, inodoro" />
             </ui:Instance>
             <ui:Instance template="ReviewItem">
@@ -24,7 +24,7 @@
                 <ui:AttributeOverrides element-name="instruction" text="Contiene la H" />
                 <ui:AttributeOverrides element-name="word-it" text="GHIACCIO" />
                 <ui:AttributeOverrides element-name="definition-it" text="acqua che ha assunto lo stato solido quando la temperatura, alla pressione di un’atmosfera, si trova a 0 °C o al di sotto" />
-                <ui:AttributeOverrides element-name="word-es" text="hielo" />
+                <ui:AttributeOverrides element-name="word-es" text="HIELO" />
                 <ui:AttributeOverrides element-name="definition-es" text="agua que ha pasado al estado sólido cuando la temperatura, a la presión de una atmósfera, es de 0 °C o inferior" />
             </ui:Instance>
         </ui:ScrollView>
